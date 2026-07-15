@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Growing Flower</title>
+
+<style>
+body{
+    margin:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    height:100vh;
+    background:linear-gradient(#87CEEB,#dff7ff);
+    font-family:Arial,sans-serif;
+}
+
+#garden{
+    position:relative;
+    width:300px;
+    height:400px;
+}
+
+.stem{
+    position:absolute;
+    bottom:0;
+    left:145px;
+    width:10px;
+    height:0;
+    background:green;
+    transition:height 1s;
+}
+
+.flower{
+    position:absolute;
+    left:110px;
+    bottom:190px;
+    font-size:70px;
+    opacity:0;
+    transform:scale(0);
+    transition:all 1s;
+}
+
+button{
+    margin-top:20px;
+    padding:12px 24px;
+    font-size:18px;
+    border:none;
+    border-radius:10px;
+    background:#4CAF50;
+    color:white;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#388E3C;
+}
+
+#message{
+    margin-top:15px;
+    font-size:20px;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🌱 Grow Your Flower 🌱</h1>
+
+<div id="garden">
+    <div class="stem" id="stem"></div>
+    <div class="flower" id="flower">🌸</div>
+</div>
+
+<button onclick="growFlower()">💧 Water the Flower</button>
+
+<div id="message"></div>
+
+<script>
+let stage = 0;
+
+function growFlower(){
+
+    stage++;
+
+    if(stage==1){
+        document.getElementById("stem").style.height="80px";
+        message.innerHTML="A tiny sprout appears!";
+    }
+
+    else if(stage==2){
+        document.getElementById("stem").style.height="150px";
+        message.innerHTML="The stem is growing!";
+    }
+
+    else if(stage==3){
+        document.getElementById("stem").style.height="220px";
+        message.innerHTML="Almost there!";
+    }
+
+    else if(stage==4){
+        let flower=document.getElementById("flower");
+        flower.style.opacity="1";
+        flower.style.transform="scale(1)";
+        message.innerHTML="🌸 Your flower has bloomed!";
+    }
+
+    else{
+        message.innerHTML="Your flower is already blooming beautifully! 🌸";
+    }
+}
+</script>
+
+</body>
+</html>
